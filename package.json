@@ -1,12 +1,13 @@
 {
   "name": "insurvision",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && npx @evenrealities/evenhub-cli pack app.json dist -o dist/insurvision.ehpk",
-    "pack": "npm run build"
+    "pack": "npm run build",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
