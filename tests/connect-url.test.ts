@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import * as connectConfig from '../src/config/connect-url.ts'
 import { DEFAULT_CONNECT_URL, connectLabel, resolveConnectUrl } from '../src/config/connect-url.ts'
 
 test('ohne Env gilt der Rueckfall auf die heute deployte Connect-Seite', () => {
@@ -31,4 +32,13 @@ test('settings.ts enthaelt keinen festen Connect-Link mehr', () => {
   const quelle = readFileSync(new URL('../src/settings.ts', import.meta.url), 'utf8')
   assert.doesNotMatch(quelle, /vision\.insur360\.de/)
   assert.doesNotMatch(quelle, /https:\/\/[^"'`\s]*\/connect/)
+})
+
+test('Hinweis nennt fuer InsurCRM den Weg in InsurCRM und behaelt den Link fuer andere CRMs', () => {
+  const pfad = (connectConfig as Record<string, unknown>).INSURCRM_QR_PFAD
+  assert.equal(pfad, 'Einstellungen → Telefonie, Kalender, Geräte → InsurVision (Smart Glasses)')
+  const quelle = readFileSync(new URL('../src/settings.ts', import.meta.url), 'utf8')
+  assert.equal(quelle.split('${INSURCRM_QR_PFAD}').length - 1, 2, 'QR-Hinweis und Setup-Anleitung nennen den InsurCRM-Weg')
+  assert.equal(quelle.split('href="${CONNECT_URL}"').length - 1, 3, 'alle drei Connect-Links bleiben')
+  assert.doesNotMatch(quelle, /Öffne <a href="\$\{CONNECT_URL\}"[^<]*<\/a> und scanne den QR-Code/)
 })

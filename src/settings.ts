@@ -1,7 +1,7 @@
 import { testConnection, getConnectionStatus, saveQRConfig, clearConfig } from './api/client'
 import type { ConnectionStatus } from './api/client'
 import { getStorage, setStorage, removeStorage } from './utils/bridge-storage'
-import { connectLabel, resolveConnectUrl } from './config/connect-url'
+import { INSURCRM_QR_PFAD, connectLabel, resolveConnectUrl } from './config/connect-url'
 
 const CONNECT_URL = resolveConnectUrl(import.meta.env.VITE_CONNECT_URL)
 const CONNECT_LABEL = connectLabel(CONNECT_URL)
@@ -46,7 +46,8 @@ export async function renderSettings(): Promise<void> {
           📸 QR-Code scannen
         </button>
         <p style="font-size:12px;color:#3b82f6;margin:8px 0 0;">
-          Öffne <a href="${CONNECT_URL}" target="_blank" style="color:#1d4ed8;text-decoration:underline;">${CONNECT_LABEL}</a> und scanne den QR-Code
+          InsurCRM: QR-Code in InsurCRM unter ${INSURCRM_QR_PFAD} öffnen und hier scannen.<br>
+          Andere CRMs: <a href="${CONNECT_URL}" target="_blank" style="color:#1d4ed8;text-decoration:underline;">${CONNECT_LABEL}</a> öffnen und den QR-Code scannen.
         </p>
       </div>
 
@@ -107,8 +108,7 @@ export async function renderSettings(): Promise<void> {
       <details style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
         <summary style="font-size:16px;font-weight:600;cursor:pointer;">Setup-Anleitung</summary>
         <ol style="font-size:14px;line-height:1.8;padding-left:20px;margin-top:12px;">
-          <li>Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a></li>
-          <li>Wähle dein CRM und verbinde es</li>
+          <li>InsurCRM: Öffne in InsurCRM ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a>, wähle dein CRM und verbinde es.</li>
           <li>Scanne den QR-Code hier in den Settings</li>
           <li>Fertig — Deine Termine erscheinen auf der Brille</li>
         </ol>
