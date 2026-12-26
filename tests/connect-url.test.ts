@@ -36,9 +36,18 @@ test('settings.ts enthaelt keinen festen Connect-Link mehr', () => {
 
 test('Hinweis nennt fuer InsurCRM den Weg in InsurCRM und behaelt den Link fuer andere CRMs', () => {
   const pfad = (connectConfig as Record<string, unknown>).INSURCRM_QR_PFAD
-  assert.equal(pfad, 'Einstellungen → Telefonie, Kalender, Geräte → InsurVision (Smart Glasses)')
+  assert.equal(pfad, 'Einstellungen → Telefonie, Kalender, Geräte → Polarnex Vision (Smart Glasses) (bisher „InsurVision (Smart Glasses)“)')
   const quelle = readFileSync(new URL('../src/settings.ts', import.meta.url), 'utf8')
   assert.equal(quelle.split('${INSURCRM_QR_PFAD}').length - 1, 2, 'QR-Hinweis und Setup-Anleitung nennen den InsurCRM-Weg')
   assert.equal(quelle.split('href="${CONNECT_URL}"').length - 1, 3, 'alle drei Connect-Links bleiben')
   assert.doesNotMatch(quelle, /Öffne <a href="\$\{CONNECT_URL\}"[^<]*<\/a> und scanne den QR-Code/)
+})
+
+test('Connect-Links zeigen einen lesbaren Namen, Ziel und Adresse bleiben unveraendert', () => {
+  assert.equal((connectConfig as Record<string, unknown>).CONNECT_LINKTEXT, 'Polarnex Vision Connect')
+  const quelle = readFileSync(new URL('../src/settings.ts', import.meta.url), 'utf8')
+  assert.equal(quelle.split('>${CONNECT_LINKTEXT}</a>').length - 1, 2, 'beide Anleitungslinks nennen den Namen')
+  assert.equal(quelle.split('title="${CONNECT_LABEL}"').length - 1, 2, 'die Adresse bleibt als Titel lesbar')
+  assert.doesNotMatch(quelle, />\$\{CONNECT_LABEL\}<\/a>/)
+  assert.equal(DEFAULT_CONNECT_URL, 'https://insurvision-connect.vercel.app/connect')
 })

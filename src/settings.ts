@@ -1,7 +1,7 @@
 import { testConnection, getConnectionStatus, saveQRConfig, clearConfig } from './api/client'
 import type { ConnectionStatus } from './api/client'
 import { getStorage, setStorage, removeStorage } from './utils/bridge-storage'
-import { INSURCRM_QR_PFAD, connectLabel, resolveConnectUrl } from './config/connect-url'
+import { CONNECT_LINKTEXT, INSURCRM_QR_PFAD, connectLabel, resolveConnectUrl } from './config/connect-url'
 import { BRAND_COLORS, CRM_NAME } from './config/brand'
 import { brandHeader } from './ui/brand-header'
 
@@ -45,7 +45,7 @@ export async function renderSettings(): Promise<void> {
         </button>
         <p style="font-size:12px;color:#475569;margin:8px 0 0;">
           ${CRM_NAME}: QR-Code in ${CRM_NAME} unter ${INSURCRM_QR_PFAD} öffnen und hier scannen.<br>
-          Andere CRMs: <a href="${CONNECT_URL}" target="_blank" style="color:${BRAND_COLORS.navy};text-decoration:underline;">${CONNECT_LABEL}</a> öffnen und den QR-Code scannen.
+          Andere CRMs: <a href="${CONNECT_URL}" target="_blank" title="${CONNECT_LABEL}" style="color:${BRAND_COLORS.navy};text-decoration:underline;">${CONNECT_LINKTEXT}</a> öffnen und den QR-Code scannen.
         </p>
       </div>
 
@@ -106,7 +106,7 @@ export async function renderSettings(): Promise<void> {
       <details style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
         <summary style="font-size:16px;font-weight:600;cursor:pointer;">Setup-Anleitung</summary>
         <ol style="font-size:14px;line-height:1.8;padding-left:20px;margin-top:12px;">
-          <li>${CRM_NAME}: Öffne in ${CRM_NAME} ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a>, wähle dein CRM und verbinde es.</li>
+          <li>${CRM_NAME}: Öffne in ${CRM_NAME} ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank" title="${CONNECT_LABEL}">${CONNECT_LINKTEXT}</a>, wähle dein CRM und verbinde es.</li>
           <li>Scanne den QR-Code hier in den Settings</li>
           <li>Fertig — Deine Termine erscheinen auf der Brille</li>
         </ol>
