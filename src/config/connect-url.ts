@@ -1,6 +1,5 @@
-// Rueckfall = einzige deployte, derzeit Vercel-geschuetzte Connect-Seite (Repo insurvision-connect).
-// vision.insur360.de hat kein DNS; vision.polarnex.de wird per VITE_CONNECT_URL eingeschaltet.
-export const DEFAULT_CONNECT_URL = 'https://insurvision-connect.vercel.app/connect'
+// Oeffentliche Connect-Seite (Repo insurvision-connect); VITE_CONNECT_URL uebersteuert sie.
+export const DEFAULT_CONNECT_URL = 'https://vision-connect.polarnex.de/connect'
 
 // Die Connect-Seite erzeugt fuer InsurCRM keinen QR-Code; er entsteht in InsurCRM selbst.
 export const INSURCRM_QR_PFAD = 'Einstellungen → Telefonie, Kalender, Geräte → InsurVision (Smart Glasses)'
