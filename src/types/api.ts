@@ -1,5 +1,5 @@
 // ============================================================
-// InsurVision Unified Data Model (CRM-agnostic)
+// Polarnex Vision Unified Data Model (CRM-agnostic)
 // Mirrors the backend adapter interface
 // ============================================================
 

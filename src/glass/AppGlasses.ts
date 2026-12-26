@@ -1,5 +1,5 @@
 /**
- * InsurVision G2 Glasses Controller
+ * Polarnex Vision G2 Glasses Controller
  *
  * CRITICAL DISPLAY PATTERN (from paddle-even-g2 reference):
  * Two text containers per page:
@@ -25,6 +25,7 @@ import type { EvenAppBridge } from '@evenrealities/even_hub_sdk'
 import { fieldJoin, kvLine, progressBar, drillLabel } from '../utils/glass-format'
 import { glassRule } from '../utils/box-drawing'
 import { truncate } from '../utils/truncate'
+import { HUD_TITLE } from '../config/brand'
 import {
   sectionHeader, gridRow, statsRow, contractRow, navDots,
   alertLines, productProposal, noteRow, tabBar, rightAlign, dotSep,
@@ -168,12 +169,12 @@ export class AppGlasses {
 
     // 3. Create startup page: invisible event overlay + visible content
     await this.bridge.createStartUpPageContainer(
-      new CreateStartUpPageContainer(this.buildPage('INSURVISION\n\nVerbinde...'))
+      new CreateStartUpPageContainer(this.buildPage(`${HUD_TITLE}\n\nVerbinde...`))
     )
     this.startupDone = true
 
     // 4. Load data
-    await this.updateContent('INSURVISION\n\nLade Daten...')
+    await this.updateContent(`${HUD_TITLE}\n\nLade Daten...`)
 
     let hasLocation = false
     await Promise.allSettled([
@@ -381,7 +382,7 @@ export class AppGlasses {
   private async reloadData(): Promise<void> {
     this.busy = true
     try {
-      await this.updateContent('INSURVISION\n\nDaten werden neu geladen...')
+      await this.updateContent(`${HUD_TITLE}\n\nDaten werden neu geladen...`)
       await Promise.allSettled([
         getProviderInfo().then(info => {
           this.state.provider = info.provider
@@ -568,7 +569,7 @@ export class AppGlasses {
       case 'consult-stop': return this.screenConsultStop()
       case 'process-select': return this.screenProcessSelect()
       case 'save-note': return 'Speichere Notiz...'
-      default: return 'INSURVISION'
+      default: return HUD_TITLE
     }
   }
 

@@ -1,5 +1,5 @@
 /**
- * Shared snapshot and context types for all InsurVision glass screens.
+ * Shared snapshot and context types for all Polarnex Vision glass screens.
  */
 import type {
   VisionAppointment,

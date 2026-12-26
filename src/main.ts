@@ -1,5 +1,5 @@
 /**
- * InsurVision — Even G2 Smart Glasses CRM App
+ * Polarnex Vision — Even G2 Smart Glasses CRM App
  *
  * ## Launch Flow
  *
@@ -22,6 +22,8 @@
 import { renderSettings } from './settings'
 import { setStorageBridge, getStorage } from './utils/bridge-storage'
 import { warmApiCredentialCache } from './api/client'
+import { BRAND_COLORS, PRODUCT_NAME } from './config/brand'
+import { brandHeader } from './ui/brand-header'
 
 const STORAGE_KEY_API = 'insurvision_api_key'
 
@@ -52,10 +54,7 @@ async function renderCompanion(bridge: any, keyPreview: string, hasKey: boolean)
   // Key vorhanden → Companion-UI mit Launch-Button zeigen
   app.innerHTML = `
     <div style="max-width:480px;margin:0 auto;padding:20px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#111;">
-      <div style="text-align:center;margin-bottom:20px;">
-        <h1 style="font-size:24px;margin:0 0 4px;">InsurVision</h1>
-        <p style="color:#666;margin:0;font-size:14px;">Smart Glasses CRM</p>
-      </div>
+      ${brandHeader()}
 
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin-bottom:16px;text-align:center;">
         <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;">
@@ -65,7 +64,7 @@ async function renderCompanion(bridge: any, keyPreview: string, hasKey: boolean)
         <p style="font-size:13px;color:#15803d;margin:0;">API-Key: <code style="background:#dcfce7;padding:2px 6px;border-radius:4px;font-family:monospace;">…${keyPreview}</code></p>
       </div>
 
-      <button id="launchBtn" style="width:100%;padding:14px 24px;background:#2563eb;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:12px;">
+      <button id="launchBtn" style="width:100%;padding:14px 24px;background:${BRAND_COLORS.navy};color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:12px;">
         ▶  App auf Brille starten
       </button>
 
@@ -148,7 +147,7 @@ async function main() {
         <div style="max-width:480px;margin:40px auto;padding:20px;text-align:center;font-family:-apple-system,sans-serif;color:#111;">
           <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;">
             <div style="width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px rgba(34,197,94,0.6);"></div>
-            <span style="font-size:16px;font-weight:600;color:#166534;">InsurVision läuft auf deiner Brille</span>
+            <span style="font-size:16px;font-weight:600;color:#166534;">${PRODUCT_NAME} läuft auf deiner Brille</span>
           </div>
           <p style="color:#666;font-size:14px;">Schau durch deine G2 — die CRM-Oberfläche wird dort angezeigt.</p>
         </div>

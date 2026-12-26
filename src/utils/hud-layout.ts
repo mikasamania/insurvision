@@ -1,12 +1,14 @@
 /**
  * HUD Layout Helpers für die G2 Brille.
- * Inspiriert von InsurCRM G2 HUD Mockup.
+ * Inspiriert vom G2-HUD-Mockup des Polarnex CRM.
  *
  * Die G2 nutzt eine LVGL-Unicode-Schrift (nicht monospace). Trotzdem
  * funktionieren Box-Drawing-Zeichen (─ ═ │) und Dots (● ◐ ○) als
  * zuverlässige visuelle Struktur. Spaltenalignment via Padding ist
  * approximativ, aber bei kurzen Labels visuell stabil.
  */
+
+import { HUD_TITLE } from '../config/brand'
 
 // ── Zeichen-Konstanten ──
 
@@ -60,9 +62,9 @@ export function rule(width = W_CHARS): string {
 // ── Statusbar ──
 
 /**
- * Status-Zeile: "INSUR//CRM v1.0 · G2 ● CONN    14:32"
+ * Status-Zeile: "POLARNEX VISION · G2 ● CONN    14:32"
  */
-export function statusBar(appLabel = 'INSUR//VISION', connected = true): string {
+export function statusBar(appLabel = HUD_TITLE, connected = true): string {
   const time = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
   const conn = connected ? `G2 ${DOT_FULL} CONN` : `G2 ${DOT_EMPTY} OFF`
   return rightAlign(`${appLabel} ${SEP_DOT} ${conn}`, time, W_CHARS)

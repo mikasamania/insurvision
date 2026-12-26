@@ -2,6 +2,8 @@ import { testConnection, getConnectionStatus, saveQRConfig, clearConfig } from '
 import type { ConnectionStatus } from './api/client'
 import { getStorage, setStorage, removeStorage } from './utils/bridge-storage'
 import { INSURCRM_QR_PFAD, connectLabel, resolveConnectUrl } from './config/connect-url'
+import { BRAND_COLORS, CRM_NAME } from './config/brand'
+import { brandHeader } from './ui/brand-header'
 
 const CONNECT_URL = resolveConnectUrl(import.meta.env.VITE_CONNECT_URL)
 const CONNECT_LABEL = connectLabel(CONNECT_URL)
@@ -24,12 +26,8 @@ export async function renderSettings(): Promise<void> {
   const showReminders = (await getStorage('insurvision_show_reminders')) !== 'false'
 
   app.innerHTML = `
-    <div style="max-width:480px;margin:0 auto;padding:20px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#333;">
-      <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="font-size:24px;margin:0;">InsurVision</h1>
-        <p style="color:#666;margin:4px 0;">Smart Glasses CRM</p>
-        <span style="background:#fbbf24;color:#92400e;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;">Beta</span>
-      </div>
+    <div style="max-width:480px;margin:0 auto;padding:20px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#1f2937;">
+      ${brandHeader({ beta: true })}
 
       <!-- Connection Status -->
       <div id="connStatus" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:16px;display:none;">
@@ -41,13 +39,13 @@ export async function renderSettings(): Promise<void> {
       </div>
 
       <!-- QR Code Scan -->
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:16px;text-align:center;">
-        <button id="scanQRBtn" style="padding:12px 24px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+      <div style="background:${BRAND_COLORS.paper};border:1px solid #e4e0d4;border-radius:12px;padding:16px;margin-bottom:16px;text-align:center;">
+        <button id="scanQRBtn" style="padding:12px 24px;background:${BRAND_COLORS.navy};color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
           📸 QR-Code scannen
         </button>
-        <p style="font-size:12px;color:#3b82f6;margin:8px 0 0;">
-          InsurCRM: QR-Code in InsurCRM unter ${INSURCRM_QR_PFAD} öffnen und hier scannen.<br>
-          Andere CRMs: <a href="${CONNECT_URL}" target="_blank" style="color:#1d4ed8;text-decoration:underline;">${CONNECT_LABEL}</a> öffnen und den QR-Code scannen.
+        <p style="font-size:12px;color:#475569;margin:8px 0 0;">
+          ${CRM_NAME}: QR-Code in ${CRM_NAME} unter ${INSURCRM_QR_PFAD} öffnen und hier scannen.<br>
+          Andere CRMs: <a href="${CONNECT_URL}" target="_blank" style="color:${BRAND_COLORS.navy};text-decoration:underline;">${CONNECT_LABEL}</a> öffnen und den QR-Code scannen.
         </p>
       </div>
 
@@ -65,12 +63,12 @@ export async function renderSettings(): Promise<void> {
 
           <label style="display:block;font-size:13px;font-weight:500;margin-bottom:4px;">Server-URL (optional)</label>
           <input id="apiUrlInput" type="url" value="${apiUrl}"
-            placeholder="Standard: InsurCRM Produktion"
+            placeholder="Standard: ${CRM_NAME} Produktion"
             style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box;margin-bottom:12px;" />
 
           <div style="display:flex;gap:8px;">
-            <button id="saveBtn" style="flex:1;padding:10px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Speichern</button>
-            <button id="testBtn" style="flex:1;padding:10px;background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Testen</button>
+            <button id="saveBtn" style="flex:1;padding:10px;background:${BRAND_COLORS.navy};color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Speichern</button>
+            <button id="testBtn" style="flex:1;padding:10px;background:#fff;color:${BRAND_COLORS.navy};border:2px solid ${BRAND_COLORS.navy};border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Testen</button>
           </div>
           <div id="statusMsg" style="margin-top:8px;font-size:13px;text-align:center;"></div>
         </div>
@@ -108,7 +106,7 @@ export async function renderSettings(): Promise<void> {
       <details style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
         <summary style="font-size:16px;font-weight:600;cursor:pointer;">Setup-Anleitung</summary>
         <ol style="font-size:14px;line-height:1.8;padding-left:20px;margin-top:12px;">
-          <li>InsurCRM: Öffne in InsurCRM ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a>, wähle dein CRM und verbinde es.</li>
+          <li>${CRM_NAME}: Öffne in ${CRM_NAME} ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a>, wähle dein CRM und verbinde es.</li>
           <li>Scanne den QR-Code hier in den Settings</li>
           <li>Fertig — Deine Termine erscheinen auf der Brille</li>
         </ol>
@@ -190,7 +188,7 @@ async function loadConnectionStatus(): Promise<void> {
       dot.style.background = '#f59e0b'
       text.style.color = '#92400e'
       text.textContent = 'Token abgelaufen'
-      details.innerHTML = `Bitte <a href="${CONNECT_URL}" target="_blank" style="color:#1d4ed8;">erneut verbinden</a>`
+      details.innerHTML = `Bitte <a href="${CONNECT_URL}" target="_blank" style="color:${BRAND_COLORS.navy};">erneut verbinden</a>`
     }
 
     if (status.refresh_error) {
