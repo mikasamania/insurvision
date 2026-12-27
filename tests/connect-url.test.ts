@@ -36,7 +36,7 @@ test('settings.ts enthaelt keinen festen Connect-Link mehr', () => {
 
 test('Hinweis nennt fuer InsurCRM den Weg in InsurCRM und behaelt den Link fuer andere CRMs', () => {
   const pfad = (connectConfig as Record<string, unknown>).INSURCRM_QR_PFAD
-  assert.equal(pfad, 'Einstellungen → Telefonie, Kalender, Geräte → InsurVision (Smart Glasses)')
+  assert.equal(pfad, 'Einstellungen → Telefonie, Kalender, Geräte → Polarnex Vision (Smart Glasses)')
   const quelle = readFileSync(new URL('../src/settings.ts', import.meta.url), 'utf8')
   assert.equal(quelle.split('${INSURCRM_QR_PFAD}').length - 1, 2, 'QR-Hinweis und Setup-Anleitung nennen den InsurCRM-Weg')
   assert.equal(quelle.split('href="${CONNECT_URL}"').length - 1, 3, 'alle drei Connect-Links bleiben')

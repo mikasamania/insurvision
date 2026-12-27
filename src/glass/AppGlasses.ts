@@ -168,12 +168,12 @@ export class AppGlasses {
 
     // 3. Create startup page: invisible event overlay + visible content
     await this.bridge.createStartUpPageContainer(
-      new CreateStartUpPageContainer(this.buildPage('INSURVISION\n\nVerbinde...'))
+      new CreateStartUpPageContainer(this.buildPage('POLARNEX VISION\n\nVerbinde...'))
     )
     this.startupDone = true
 
     // 4. Load data
-    await this.updateContent('INSURVISION\n\nLade Daten...')
+    await this.updateContent('POLARNEX VISION\n\nLade Daten...')
 
     let hasLocation = false
     await Promise.allSettled([
@@ -381,7 +381,7 @@ export class AppGlasses {
   private async reloadData(): Promise<void> {
     this.busy = true
     try {
-      await this.updateContent('INSURVISION\n\nDaten werden neu geladen...')
+      await this.updateContent('POLARNEX VISION\n\nDaten werden neu geladen...')
       await Promise.allSettled([
         getProviderInfo().then(info => {
           this.state.provider = info.provider
@@ -568,7 +568,7 @@ export class AppGlasses {
       case 'consult-stop': return this.screenConsultStop()
       case 'process-select': return this.screenProcessSelect()
       case 'save-note': return 'Speichere Notiz...'
-      default: return 'INSURVISION'
+      default: return 'POLARNEX VISION'
     }
   }
 

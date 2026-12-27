@@ -26,7 +26,7 @@ export async function renderSettings(): Promise<void> {
   app.innerHTML = `
     <div style="max-width:480px;margin:0 auto;padding:20px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#333;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="font-size:24px;margin:0;">InsurVision</h1>
+        <h1 style="font-size:24px;margin:0;">Polarnex Vision</h1>
         <p style="color:#666;margin:4px 0;">Smart Glasses CRM</p>
         <span style="background:#fbbf24;color:#92400e;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;">Beta</span>
       </div>
@@ -46,7 +46,7 @@ export async function renderSettings(): Promise<void> {
           📸 QR-Code scannen
         </button>
         <p style="font-size:12px;color:#3b82f6;margin:8px 0 0;">
-          InsurCRM: QR-Code in InsurCRM unter ${INSURCRM_QR_PFAD} öffnen und hier scannen.<br>
+          Polarnex CRM: QR-Code in Polarnex CRM unter ${INSURCRM_QR_PFAD} öffnen und hier scannen.<br>
           Andere CRMs: <a href="${CONNECT_URL}" target="_blank" style="color:#1d4ed8;text-decoration:underline;">${CONNECT_LABEL}</a> öffnen und den QR-Code scannen.
         </p>
       </div>
@@ -65,7 +65,7 @@ export async function renderSettings(): Promise<void> {
 
           <label style="display:block;font-size:13px;font-weight:500;margin-bottom:4px;">Server-URL (optional)</label>
           <input id="apiUrlInput" type="url" value="${apiUrl}"
-            placeholder="Standard: InsurCRM Produktion"
+            placeholder="Standard: Polarnex CRM Produktion"
             style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box;margin-bottom:12px;" />
 
           <div style="display:flex;gap:8px;">
@@ -108,7 +108,7 @@ export async function renderSettings(): Promise<void> {
       <details style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">
         <summary style="font-size:16px;font-weight:600;cursor:pointer;">Setup-Anleitung</summary>
         <ol style="font-size:14px;line-height:1.8;padding-left:20px;margin-top:12px;">
-          <li>InsurCRM: Öffne in InsurCRM ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a>, wähle dein CRM und verbinde es.</li>
+          <li>Polarnex CRM: Öffne in Polarnex CRM ${INSURCRM_QR_PFAD}.<br>Andere CRMs: Öffne <a href="${CONNECT_URL}" target="_blank">${CONNECT_LABEL}</a>, wähle dein CRM und verbinde es.</li>
           <li>Scanne den QR-Code hier in den Settings</li>
           <li>Fertig — Deine Termine erscheinen auf der Brille</li>
         </ol>
