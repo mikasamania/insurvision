@@ -2,7 +2,7 @@
 export const DEFAULT_CONNECT_URL = 'https://vision-connect.polarnex.de/connect'
 
 // Die Connect-Seite erzeugt fuer InsurCRM keinen QR-Code; er entsteht in InsurCRM selbst.
-export const INSURCRM_QR_PFAD = 'Einstellungen → Telefonie, Kalender, Geräte → InsurVision (Smart Glasses)'
+export const INSURCRM_QR_PFAD = 'Einstellungen → Telefonie, Kalender, Geräte → Polarnex Vision (Smart Glasses)'
 
 const SICHERE_URL = /^https:\/\/[A-Za-z0-9.-]+(?::\d+)?(?:\/[A-Za-z0-9._~\/-]*)?$/
 

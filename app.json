@@ -1,10 +1,10 @@
 {
   "package_id": "de.insur360.insurvision",
-  "name": "InsurVision",
-  "version": "0.3.3",
+  "name": "Polarnex Vision",
+  "version": "0.3.4",
   "edition": "202601",
   "description": "CRM-Daten auf deiner Even G2 Brille — egal welches CRM du nutzt.",
-  "author": "Insur360",
+  "author": "Polarnex",
   "icon": "assets/logo.png",
   "entrypoint": "index.html",
   "min_app_version": "1.0.0",
@@ -12,7 +12,7 @@
   "permissions": [
     {
       "name": "network",
-      "desc": "Verbindung zu InsurVision API für CRM-Daten (Termine, Kunden, Verträge)"
+      "desc": "Verbindung zur Polarnex-Vision-API für CRM-Daten (Termine, Kunden, Verträge)"
     },
     {
       "name": "location",
